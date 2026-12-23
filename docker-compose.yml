@@ -1,0 +1,16 @@
+services:
+  crafty-dns-sync:
+    build: .
+    image: crafty-cloudflare-dns:local
+    container_name: crafty-dns-sync
+    restart: unless-stopped
+    user: "1000:0"
+    mem_limit: 64m
+    security_opt:
+      - no-new-privileges:true
+    env_file:
+      - .env
+    volumes:
+      - ./crafty-db:/crafty-db:ro
+      # Optional: mount an output directory when SERVERS_JSON_OUT is configured
+      # - ./mc-web:/mc-web

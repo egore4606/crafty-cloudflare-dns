@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an enhancement or improvement
+title: "[Feature]: "
+labels:
+  - "type: enhancement"
+  - "status: needs-triage"
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What use case does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the expected behavior or configuration.
+    validations:
+      required: true
